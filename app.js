@@ -145,18 +145,28 @@ class UIController {
 }
 
 // --- EVENT LISTENERS ---
+// --- EVENT LISTENERS ---
+
+// 1. Pass & Play Button
 document.getElementById('btn-pass-play').addEventListener('click', () => {
     document.getElementById('screen-lobby').classList.remove('active');
+    
+    // FIX: Remove hidden AND add active so the screen actually displays
     document.getElementById('screen-game').classList.remove('hidden');
+    document.getElementById('screen-game').classList.add('active'); 
     
     const game = new GameState(false);
     game.startGame(); 
     UIController.render(game); 
 });
 
+// 2. Host Online Button
 document.getElementById('btn-host-online').addEventListener('click', () => {
     document.getElementById('screen-lobby').classList.remove('active');
+    
+    // FIX: Remove hidden AND add active
     document.getElementById('screen-game').classList.remove('hidden');
+    document.getElementById('screen-game').classList.add('active'); 
     
     const roomCode = Networking.hostGame();
     document.getElementById('turn-indicator').innerText = `Room Code: ${roomCode} - Waiting...`;
@@ -165,6 +175,7 @@ document.getElementById('btn-host-online').addEventListener('click', () => {
     game.startGame();
 });
 
+// 3. Join Online Button
 document.getElementById('btn-join-online').addEventListener('click', () => {
     const codeInput = document.getElementById('room-code').value.toUpperCase();
     if (codeInput.length < 4) {
@@ -173,10 +184,16 @@ document.getElementById('btn-join-online').addEventListener('click', () => {
     }
     
     document.getElementById('screen-lobby').classList.remove('active');
+    
+    // FIX: Remove hidden AND add active
     document.getElementById('screen-game').classList.remove('hidden');
+    document.getElementById('screen-game').classList.add('active'); 
+    
     document.getElementById('turn-indicator').innerText = `Joined Room: ${codeInput}`;
 });
 
+// 4. Privacy Shield Reveal
 document.getElementById('btn-reveal-hand').addEventListener('click', () => {
     document.getElementById('privacy-shield').classList.add('hidden');
 });
+
