@@ -100,36 +100,42 @@ class GameState {
 }
 
 // --- NETWORKING (Firebase Wrapper) ---
+// --- NETWORKING (Firebase Wrapper) ---
 class Networking {
-    static db = null;
+    static db = firebase.database(); 
     static roomRef = null;
-
-    static init(configObj) {
-        if (!firebase.apps.length) firebase.initializeApp(configObj);
-        this.db = firebase.database();
-    }
 
     static hostGame() {
         const roomCode = Math.random().toString(36).substring(2, 6).toUpperCase();
         this.roomRef = this.db.ref('rooms/' + roomCode);
-        // Set initial state to Firebase
         console.log(`Hosted room: ${roomCode}`);
         return roomCode;
-    }
-
-    static pushState(state) {
-        if(this.roomRef) this.roomRef.set(state);
     }
 }
 
 // --- UI CONTROLLER ---
 class UIController {
     static render(state) {
-        // Example: Render hand for current turn (Pass & Play logic)
         if (!state.isOnline) {
             this.showPrivacyShield(`Pass device to Player ${state.currentTurn + 1}`);
         }
-        // Render Cards logic...
+
+        const handContainer = document.getElementById('hand-cards');
+        handContainer.innerHTML = '';
+
+        const currentHand = state.players[state.currentTurn];
+        currentHand.forEach((card) => {
+            const cardDiv = document.createElement('div');
+            cardDiv.className = `card ${card.isRed ? 'red' : 'black'}`;
+            
+            cardDiv.innerHTML = `
+                <div style="text-align: left;">${card.rank}</div>
+                <div style="font-size: 2rem; text-align: center;">${card.suit}</div>
+                <div style="text-align: right;">${card.rank}</div>
+            `;
+            
+            handContainer.appendChild(cardDiv);
+        });
     }
 
     static showPrivacyShield(message) {
@@ -142,8 +148,33 @@ class UIController {
 document.getElementById('btn-pass-play').addEventListener('click', () => {
     document.getElementById('screen-lobby').classList.remove('active');
     document.getElementById('screen-game').classList.remove('hidden');
+    
     const game = new GameState(false);
+    game.startGame(); 
+    UIController.render(game); 
+});
+
+document.getElementById('btn-host-online').addEventListener('click', () => {
+    document.getElementById('screen-lobby').classList.remove('active');
+    document.getElementById('screen-game').classList.remove('hidden');
+    
+    const roomCode = Networking.hostGame();
+    document.getElementById('turn-indicator').innerText = `Room Code: ${roomCode} - Waiting...`;
+    
+    const game = new GameState(true);
     game.startGame();
+});
+
+document.getElementById('btn-join-online').addEventListener('click', () => {
+    const codeInput = document.getElementById('room-code').value.toUpperCase();
+    if (codeInput.length < 4) {
+        alert("Please enter a valid 4-character room code.");
+        return;
+    }
+    
+    document.getElementById('screen-lobby').classList.remove('active');
+    document.getElementById('screen-game').classList.remove('hidden');
+    document.getElementById('turn-indicator').innerText = `Joined Room: ${codeInput}`;
 });
 
 document.getElementById('btn-reveal-hand').addEventListener('click', () => {
