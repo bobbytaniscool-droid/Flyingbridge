@@ -5,8 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Singaporean Floating Bridge</title>
     <link rel="stylesheet" href="style.css">
-    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-database-compat.js"></script>
 </head>
 <body>
     <div id="privacy-shield" class="screen hidden">
@@ -17,6 +15,7 @@
     </div>
 
     <div id="app">
+        
         <div id="screen-lobby" class="screen active">
             <h1 class="title">Floating Bridge</h1>
             <h2 class="subtitle">Marina Bay Edition</h2>
@@ -28,13 +27,6 @@
                 <input type="text" id="room-code" placeholder="Enter Room Code (Online)">
                 <button id="btn-host-online" class="btn-secondary">Host Online Game</button>
                 <button id="btn-join-online" class="btn-secondary">Join Online Game</button>
-            </div>
-            <div class="dev-config">
-                <details>
-                    <summary>Developer: Firebase Config</summary>
-                    <textarea id="firebase-config" placeholder='Paste your Firebase config object here...'></textarea>
-                    <button id="btn-init-firebase" class="btn-small">Initialize DB</button>
-                </details>
             </div>
         </div>
 
@@ -66,7 +58,14 @@
                 </div>
             </div>
         </div>
+        
     </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-database-compat.js"></script>
+    
+    <script src="firebase-config.js"></script>
+    
     <script src="app.js"></script>
 </body>
 </html>
