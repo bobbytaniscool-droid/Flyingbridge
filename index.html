@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Singaporean Floating Bridge</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-database-compat.js"></script>
+</head>
+<body>
+    <div id="privacy-shield" class="screen hidden">
+        <div class="shield-content">
+            <h1 id="shield-player-name">Pass to Player X</h1>
+            <button id="btn-reveal-hand" class="btn-primary">I am Player X - Reveal Hand</button>
+        </div>
+    </div>
+
+    <div id="app">
+        <div id="screen-lobby" class="screen active">
+            <h1 class="title">Floating Bridge</h1>
+            <h2 class="subtitle">Marina Bay Edition</h2>
+            
+            <div class="menu-card">
+                <h3>Select Game Mode</h3>
+                <button id="btn-pass-play" class="btn-primary">Pass & Play (Local)</button>
+                <div class="divider">OR</div>
+                <input type="text" id="room-code" placeholder="Enter Room Code (Online)">
+                <button id="btn-host-online" class="btn-secondary">Host Online Game</button>
+                <button id="btn-join-online" class="btn-secondary">Join Online Game</button>
+            </div>
+            <div class="dev-config">
+                <details>
+                    <summary>Developer: Firebase Config</summary>
+                    <textarea id="firebase-config" placeholder='Paste your Firebase config object here...'></textarea>
+                    <button id="btn-init-firebase" class="btn-small">Initialize DB</button>
+                </details>
+            </div>
+        </div>
+
+        <div id="screen-game" class="screen hidden">
+            <div class="top-bar">
+                <span id="turn-indicator">Waiting for players...</span>
+                <span id="trump-indicator">Trump: None</span>
+            </div>
+            
+            <div class="play-area" id="play-area">
+                </div>
+
+            <div class="player-hand-container">
+                <div id="hand-cards" class="hand">
+                    </div>
+            </div>
+            
+            <div id="action-panel" class="action-panel hidden">
+                <div id="bidding-controls">
+                    </div>
+                <div id="partner-controls" class="hidden">
+                    <select id="partner-suit">
+                        <option value="♣">Clubs</option>
+                        <option value="♦">Diamonds</option>
+                        <option value="♥">Hearts</option>
+                        <option value="♠">Spades</option>
+                    </select>
+                    <button id="btn-call-partner" class="btn-primary">Call Partner Card (Ace)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
