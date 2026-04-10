@@ -1,0 +1,45 @@
+:root {
+    --felt-green: #0B4021;
+    --gold-accent: #D4AF37;
+    --card-white: #F8F9FA;
+    --red-suit: #D32F2F;
+    --black-suit: #212121;
+    --text-light: #E0E0E0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+body { background-color: var(--felt-green); color: var(--text-light); overflow: hidden; }
+
+.screen { display: none; width: 100vw; height: 100vh; flex-direction: column; align-items: center; justify-content: center; }
+.screen.active { display: flex; }
+
+/* Typography & Buttons */
+.title { color: var(--gold-accent); font-size: 3rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+.subtitle { color: var(--text-light); font-size: 1.2rem; font-weight: 300; margin-bottom: 2rem; }
+
+.btn-primary, .btn-secondary, .btn-small {
+    background-color: var(--gold-accent); color: #000; border: none; padding: 12px 24px; font-size: 1.1rem; font-weight: bold; border-radius: 4px; cursor: pointer; width: 100%; margin: 8px 0; transition: transform 0.1s;
+}
+.btn-secondary { background-color: transparent; border: 2px solid var(--gold-accent); color: var(--gold-accent); }
+.btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
+
+/* Privacy Shield */
+#privacy-shield { position: fixed; top: 0; left: 0; z-index: 1000; background-color: rgba(11, 64, 33, 0.95); backdrop-filter: blur(10px); }
+
+/* Card UI */
+.hand { display: flex; justify-content: center; gap: -20px; padding: 20px; overflow-x: auto; max-width: 100%; }
+.card {
+    background-color: var(--card-white); width: 80px; height: 120px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.3); display: flex; flex-direction: column; justify-content: space-between; padding: 8px; font-size: 1.5rem; font-weight: bold; user-select: none; cursor: pointer; transition: transform 0.2s; margin-left: -30px; /* Fan effect */
+}
+.card:first-child { margin-left: 0; }
+.card:hover { transform: translateY(-15px); z-index: 10; }
+.card.red { color: var(--red-suit); }
+.card.black { color: var(--black-suit); }
+
+.top-bar { position: absolute; top: 0; width: 100%; padding: 15px; display: flex; justify-content: space-between; background: rgba(0,0,0,0.4); border-bottom: 1px solid var(--gold-accent); color: var(--gold-accent); font-weight: bold; }
+.play-area { flex-grow: 1; display: flex; justify-content: center; align-items: center; gap: 10px; }
+.player-hand-container { width: 100%; background: rgba(0,0,0,0.2); padding-bottom: 20px; }
+
+/* Utilities */
+.hidden { display: none !important; }
